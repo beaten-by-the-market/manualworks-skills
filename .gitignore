@@ -1,0 +1,22 @@
+# 공유할 것만 올린다: 모두 빼고, 아래에 !로 적은 것만 넣는다
+/*
+!/.gitignore
+!/README.md
+!/requirements.txt
+!/규정조문_만들기.py
+!/규정조문_매뉴얼웍스.py
+!/규정포털.py
+
+!/.claude/
+/.claude/*
+!/.claude/skills/
+/.claude/skills/*
+!/.claude/skills/manualworks-edit/
+!/.claude/skills/rule-book-update/
+
+!/규정조문/
+/규정조문/*
+!/규정조문/매뉴얼웍스_반영본/
+
+__pycache__/
+*.pyc
