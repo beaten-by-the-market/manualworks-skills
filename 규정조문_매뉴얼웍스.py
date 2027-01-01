@@ -234,7 +234,7 @@ if __name__ == '__main__':
         print(f"\n# {reg}: 반영본 {old['bookid'] or '없음'}, 현행 {ed['bookid']}{note}", '→ 바뀐 것 없음' if same else '')
         if old['chs'] and not same: d['patches'] += show(old['chs'], chs, len(d['patches']))
         d['chs'] += chs; d['items'] += [{'id': f"{b['item']}-{c['key']}", 'name': f"{c['key']} {c['title']}"} for c in chs]
-        if save in ('*', f) and '--준비' not in sys.argv: SNAP.mkdir(exist_ok=True); snap.write_text(json.dumps({'bookid': ed['bookid'], '가져온날': got, 'chs': chs}, ensure_ascii=False, indent=1), encoding='utf8'); print('반영본 저장', snap.name)
+        if save in ('*', f) and '--준비' not in sys.argv: SNAP.mkdir(exist_ok=True); snap.write_text(json.dumps({'bookid': ed['bookid'], '가져온날': got, 'chs': chs}, ensure_ascii=False, indent=1), encoding='utf8', newline='\n'); print('반영본 저장', snap.name)
     for k, d in D.items():
         full = [e for c in d['chs'] for e in c['els']]; n = [e['id'] for e in full]; assert len(n) == len(set(n)), ('규정끼리 아이디 겹침', [i for i in n if n.count(i) > 1][:5])
         assert len({c['key'] for c in d['chs']}) == len(d['chs'])
